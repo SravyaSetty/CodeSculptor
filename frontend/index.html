@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSculptor - Natural Language to Pseudocode</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/advanced-viz.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 CodeSculptor</h1>
+            <p class="tagline">Transform Your Ideas into Animated Pseudocode | <a href="examples.html"
+                    style="color: var(--color-primary); text-decoration: none; font-weight: 600;">📚 View Examples</a>
+            </p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>📝 Describe Your Algorithm</h2>
+                <textarea id="naturalLanguageInput"
+                    placeholder="Example: Write a program to find the largest of three numbers..." rows="6"></textarea>
+
+                <div class="button-group">
+                    <button id="convertBtn" class="btn btn-primary">
+                        ✨ Generate Pseudocode
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        🗑️ Clear
+                    </button>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section">
+                <div class="section-header">
+                    <h2>🎬 Animated Pseudocode</h2>
+                    <div class="controls" id="animationControls" style="display: none;">
+                        <button id="playBtn" class="btn btn-small">▶️ Play</button>
+                        <button id="pauseBtn" class="btn btn-small">⏸️ Pause</button>
+                        <button id="resetBtn" class="btn btn-small">🔄 Reset</button>
+                        <label class="toggle-label">
+                            <input type="checkbox" id="voiceToggle">
+                            <span>🔊 Voice Narration</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="loadingSpinner" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Processing your algorithm...</p>
+                </div>
+
+                <div id="pseudocodeDisplay" class="pseudocode-display">
+                    <p class="placeholder">Your pseudocode will appear here...</p>
+                </div>
+
+                <div id="visualizerDisplay" class="visualizer-display" style="display: none;">
+                    <!-- Algorithm visualization will happen here -->
+                </div>
+
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ for Learning | Geethanjali College of Engineering</p>
+        </footer>
+    </div>
+
+    <script src="js/storage-manager.js"></script>
+    <script src="js/voice-narrator.js"></script>
+    <script src="js/advanced-renderer.js"></script>
+    <script src="js/animation-engine.js"></script>
+    <script src="js/nlp-handler.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

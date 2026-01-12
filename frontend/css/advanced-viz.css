@@ -1,0 +1,414 @@
+/* Advanced Visualization Styles - Visualgo-inspired */
+
+/* Common Visualization Styles */
+.viz-description {
+    color: var(--color-dark);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 12px 24px;
+    border-radius: 24px;
+    border: 1.5px solid rgba(29, 84, 109, 0.2);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+}
+
+/* Array Visualization */
+.array-visualization {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    min-height: 200px;
+    padding: 20px;
+}
+
+.array-bar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.array-bar {
+    background: linear-gradient(180deg, var(--color-primary), var(--color-secondary));
+    width: 45px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 700;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 3px 10px rgba(29, 84, 109, 0.25);
+    position: relative;
+}
+
+.array-bar.comparing {
+    background: linear-gradient(180deg, #F59E0B, #D97706);
+    transform: translateY(-10px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.5);
+}
+
+.array-bar.swapped {
+    background: linear-gradient(180deg, #EF4444, #DC2626);
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 6px 20px rgba(239, 68, 68, 0.5);
+    animation: pulse 0.5s ease-in-out;
+}
+
+.array-bar.highlighted {
+    background: linear-gradient(180deg, #8B5CF6, #7C3AED);
+    transform: scale(1.12);
+    box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+}
+
+.array-bar.sorted {
+    background: linear-gradient(180deg, #10B981, #059669);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+}
+
+.array-bar.excluded {
+    background: linear-gradient(180deg, #9CA3AF, #6B7280);
+    opacity: 0.4;
+}
+
+.array-bar.mid-point {
+    background: linear-gradient(180deg, #3B82F6, #2563EB);
+    transform: scale(1.15) translateY(-8px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.6);
+}
+
+.array-bar.found {
+    background: linear-gradient(180deg, #10B981, #059669);
+    transform: scale(1.2) translateY(-10px);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.7);
+    animation: found-pulse 1s ease-in-out infinite;
+}
+
+.array-index {
+    color: var(--color-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 8px;
+    background: rgba(250, 251, 251, 0.9);
+    border-radius: 6px;
+    border: 1px solid rgba(29, 84, 109, 0.15);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1.1) translateY(-5px);
+    }
+
+    50% {
+        transform: scale(1.15) translateY(-8px);
+    }
+}
+
+@keyframes found-pulse {
+
+    0%,
+    100% {
+        transform: scale(1.2) translateY(-10px);
+    }
+
+    50% {
+        transform: scale(1.25) translateY(-12px);
+    }
+}
+
+/* Search Mode Specific */
+.array-visualization.search-mode {
+    padding: 30px 20px;
+}
+
+.target-display {
+    text-align: center;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.target-display .label {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.target-display .value {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 4px 12px;
+    background: rgba(29, 84, 109, 0.1);
+    border-radius: 8px;
+    margin-left: 8px;
+}
+
+.pointers-display {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.pointer {
+    padding: 6px 14px;
+    background: rgba(250, 251, 251, 0.95);
+    border-radius: 8px;
+    border: 1.5px solid rgba(29, 84, 109, 0.2);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-dark);
+}
+
+.pointer.left {
+    border-color: #F59E0B;
+    color: #D97706;
+}
+
+.pointer.mid {
+    border-color: #3B82F6;
+    color: #2563EB;
+}
+
+.pointer.right {
+    border-color: #EF4444;
+    color: #DC2626;
+}
+
+/* Graph Visualization */
+.graph-svg {
+    background: rgba(250, 251, 251, 0.5);
+    border-radius: 12px;
+    border: 1.5px solid rgba(29, 84, 109, 0.1);
+}
+
+.edge {
+    stroke: rgba(29, 84, 109, 0.3);
+    stroke-width: 2;
+    transition: all 0.3s ease;
+}
+
+.edge.highlighted {
+    stroke: #F59E0B;
+    stroke-width: 3;
+    animation: edge-pulse 1s ease-in-out infinite;
+}
+
+@keyframes edge-pulse {
+
+    0%,
+    100% {
+        stroke-width: 3;
+        opacity: 1;
+    }
+
+    50% {
+        stroke-width: 4;
+        opacity: 0.7;
+    }
+}
+
+.node {
+    fill: white;
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.node:hover {
+    fill: rgba(29, 84, 109, 0.1);
+    stroke-width: 3;
+}
+
+.node.visited {
+    fill: #10B981;
+    stroke: #059669;
+}
+
+.node.current {
+    fill: #F59E0B;
+    stroke: #D97706;
+    stroke-width: 4;
+    animation: node-pulse 1s ease-in-out infinite;
+}
+
+@keyframes node-pulse {
+
+    0%,
+    100% {
+        r: 25;
+    }
+
+    50% {
+        r: 28;
+    }
+}
+
+.node-label {
+    fill: var(--color-dark);
+    font-size: 16px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.queue-display,
+.visited-display {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+.queue-display .label,
+.visited-display .label {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.queue-display .value,
+.visited-display .value {
+    color: var(--color-primary);
+    font-weight: 700;
+    padding: 4px 12px;
+    background: rgba(29, 84, 109, 0.1);
+    border-radius: 8px;
+    margin-left: 8px;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+}
+
+/* Tree Visualization */
+.tree-svg {
+    background: rgba(250, 251, 251, 0.5);
+    border-radius: 12px;
+    border: 1.5px solid rgba(29, 84, 109, 0.1);
+}
+
+.tree-edge {
+    stroke: rgba(29, 84, 109, 0.4);
+    stroke-width: 2;
+    transition: all 0.3s ease;
+}
+
+.tree-node {
+    fill: white;
+    stroke: var(--color-primary);
+    stroke-width: 2.5;
+    transition: all 0.3s ease;
+}
+
+.tree-node.current {
+    fill: #F59E0B;
+    stroke: #D97706;
+    stroke-width: 4;
+    animation: tree-node-pulse 0.8s ease-in-out infinite;
+}
+
+.tree-node.in-path {
+    fill: rgba(139, 92, 246, 0.2);
+    stroke: #8B5CF6;
+    stroke-width: 3;
+}
+
+@keyframes tree-node-pulse {
+
+    0%,
+    100% {
+        r: 20;
+    }
+
+    50% {
+        r: 23;
+    }
+}
+
+.tree-node-label {
+    fill: var(--color-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-anchor: middle;
+    dominant-baseline: middle;
+    pointer-events: none;
+}
+
+.empty-tree-message {
+    text-align: center;
+    color: var(--color-secondary);
+    font-style: italic;
+    padding: 60px 20px;
+    font-size: 1rem;
+}
+
+/* Recursion Tree Visualization */
+.call-stack-display {
+    background: rgba(29, 84, 109, 0.05);
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(29, 84, 109, 0.2);
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.call-stack-display .label {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.call-stack-display .value {
+    color: var(--color-primary);
+    font-weight: 700;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+}
+
+.current-call {
+    text-align: center;
+    font-size: 1.1rem;
+    padding: 15px;
+    background: rgba(245, 158, 11, 0.1);
+    border-radius: 12px;
+    border: 2px solid #F59E0B;
+}
+
+.current-call .label {
+    color: var(--color-secondary);
+    font-weight: 600;
+}
+
+.current-call .value {
+    color: #D97706;
+    font-weight: 700;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', monospace;
+    font-size: 1.2rem;
+}
+
+.current-call .result {
+    color: #10B981;
+    font-weight: 800;
+    margin-left: 10px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .array-bar {
+        width: 35px;
+        font-size: 0.8rem;
+    }
+
+    .graph-svg,
+    .tree-svg {
+        height: 300px;
+    }
+
+    .node,
+    .tree-node {
+        r: 20;
+    }
+}
