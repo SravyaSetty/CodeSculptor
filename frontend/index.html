@@ -4,84 +4,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CodeSculptor - Natural Language to Pseudocode</title>
+    <title>CodeSculptor - The Future of Algorithm Learning</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/advanced-viz.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+        /* Background Styles */
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('assets/images/bg-main.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -2;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(6, 30, 41, 0.65);
+            /* Dark overlay using theme color */
+            z-index: -1;
+            backdrop-filter: blur(3px);
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 100px 20px 60px;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--color-light);
+            /* Changed to light for video bg */
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(243, 244, 244, 0.9);
+            /* Lighter text */
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 80px;
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(29, 84, 109, 0.4);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            /* More transparent for video */
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-light);
+            /* Light text */
+            margin-bottom: 15px;
+        }
+
+        .feature-desc {
+            color: rgba(243, 244, 244, 0.8);
+            /* Light text */
+            line-height: 1.6;
+        }
+    </style>
 </head>
 
 <body>
+    <!-- Background Image -->
+    <div class="background-image"></div>
+
+    <!-- Dark Overlay to ensure text readability -->
+    <div class="video-overlay"></div>
+
     <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <h1>🎨 CodeSculptor</h1>
-            <p class="tagline">Transform Your Ideas into Animated Pseudocode | <a href="examples.html"
-                    style="color: var(--color-primary); text-decoration: none; font-weight: 600;">📚 View Examples</a>
-            </p>
+        <!-- Transparent Header -->
+        <header class="header"
+            style="background: rgba(6, 30, 41, 0.4); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(10px);">
+            <h1 style="font-family: 'DM Serif Display', serif; color: #FFFFFF;">CodeSculptor</h1>
         </header>
 
-        <!-- Main Content -->
-        <div class="main-content">
-            <!-- Input Section -->
-            <section class="input-section">
-                <h2>📝 Describe Your Algorithm</h2>
-                <textarea id="naturalLanguageInput"
-                    placeholder="Example: Write a program to find the largest of three numbers..." rows="6"></textarea>
+        <section class="hero-section">
+            <h1 class="hero-title">Visualize Your Logic.<br>Master Algorithms.</h1>
+            <p class="hero-subtitle">Transform natural language into live, animated visualizations instantly. The
+                easiest way to learn and prototype algorithms.</p>
 
-                <div class="button-group">
-                    <button id="convertBtn" class="btn btn-primary">
-                        ✨ Generate Pseudocode
-                    </button>
-                    <button id="clearBtn" class="btn btn-secondary">
-                        🗑️ Clear
-                    </button>
-                </div>
-            </section>
+            <div class="hero-buttons">
+                <a href="app.html" class="btn btn-primary btn-large">Launch App </a>
+                <a href="get-started.html" class="btn btn-secondary btn-large"
+                    style="background: rgba(255,255,255,0.9); color: var(--color-dark);">How It Works 💡</a>
+            </div>
+        </section>
 
-            <!-- Output Section -->
-            <section class="output-section">
-                <div class="section-header">
-                    <h2>🎬 Animated Pseudocode</h2>
-                    <div class="controls" id="animationControls" style="display: none;">
-                        <button id="playBtn" class="btn btn-small">▶️ Play</button>
-                        <button id="pauseBtn" class="btn btn-small">⏸️ Pause</button>
-                        <button id="resetBtn" class="btn btn-small">🔄 Reset</button>
-                        <label class="toggle-label">
-                            <input type="checkbox" id="voiceToggle">
-                            <span>🔊 Voice Narration</span>
-                        </label>
-                    </div>
-                </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🗣️</div>
+                <h3 class="feature-title">Natural Language</h3>
+                <p class="feature-desc">Just type what you want to do in plain English. Our advanced AI engine
+                    understands your intent and generates the code for you.</p>
+            </div>
 
-                <div id="loadingSpinner" class="loading" style="display: none;">
-                    <div class="spinner"></div>
-                    <p>Processing your algorithm...</p>
-                </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎬</div>
+                <h3 class="feature-title">Live Visualization</h3>
+                <p class="feature-desc">Don't just read code—watch it run! See sorting arrays, traversing graphs, and
+                    recursive calls with step-by-step animations.</p>
+            </div>
 
-                <div id="pseudocodeDisplay" class="pseudocode-display">
-                    <p class="placeholder">Your pseudocode will appear here...</p>
-                </div>
-
-                <div id="visualizerDisplay" class="visualizer-display" style="display: none;">
-                    <!-- Algorithm visualization will happen here -->
-                </div>
-
-                <div id="errorMessage" class="error-message" style="display: none;"></div>
-            </section>
+            <div class="feature-card">
+                <div class="feature-icon">🔊</div>
+                <h3 class="feature-title">Voice Narration</h3>
+                <p class="feature-desc">Learn by listening. Enable voice narration to have the algorithm explained to
+                    you as it executes in real-time.</p>
+            </div>
         </div>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>Made with ❤️ for Learning | Geethanjali College of Engineering</p>
-        </footer>
+        <!-- <footer class="footer" style="border-top-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6);">
+            <p>Made with ❤️ for Learning</p>
+        </footer> -->
     </div>
+    <script>
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.bg-shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
 
-    <script src="js/storage-manager.js"></script>
-    <script src="js/voice-narrator.js"></script>
-    <script src="js/advanced-renderer.js"></script>
-    <script src="js/animation-engine.js"></script>
-    <script src="js/nlp-handler.js"></script>
-    <script src="js/main.js"></script>
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 20;
+                const xOffset = (window.innerWidth / 2 - e.clientX) / speed;
+                const yOffset = (window.innerHeight / 2 - e.clientY) / speed;
+
+                shape.style.transform = `translate(${xOffset}px, ${yOffset}px)`;
+            });
+        });
+
+        // Add scroll parallax to hero text
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const hero = document.querySelector('.hero-section');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.4}px)`;
+                hero.style.opacity = 1 - (scrolled / 700);
+            }
+        });
+    </script>
 </body>
 
 </html>

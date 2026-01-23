@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeSculptor - Algorithm Visualizer</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/advanced-viz.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+
+<body>
+    <!-- Professional Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <a href="index.html" class="logo">CodeSculptor</a>
+                <span class="tagline">Algorithm Visualizer</span>
+            </div>
+            <nav class="header-nav">
+                <a href="examples.html" class="nav-link">Examples</a>
+                <a href="get-started.html" class="nav-link">Guide</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <main class="app-container">
+        <!-- Input Card -->
+        <div class="input-card">
+            <div class="card-header">
+                <h2>Describe Your Algorithm</h2>
+                <p class="card-subtitle">Enter your algorithm in plain English</p>
+            </div>
+            <div class="card-body">
+                <textarea id="naturalLanguageInput" class="algorithm-input"
+                    placeholder="Example: Bubble sort the array [64, 34, 25, 12, 22, 11, 90]" rows="4"></textarea>
+                <div class="action-buttons">
+                    <button id="convertBtn" class="btn btn-primary btn-large">
+                        <span class="btn-icon">✨</span>
+                        Generate Visualization
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary btn-large">
+                        <span class="btn-icon">🗑️</span>
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingSpinner" class="loading-state" style="display: none;">
+            <div class="spinner"></div>
+            <p>Generating visualization...</p>
+        </div>
+
+        <!-- Visualization Container -->
+        <div id="sideBySideContainer" class="visualization-container" style="display: none;">
+            <!-- Control Panel -->
+            <div class="control-panel" id="animationControls">
+                <div class="control-group">
+                    <button id="playBtn" class="control-btn">
+                        <span>▶️</span> Play
+                    </button>
+                    <button id="pauseBtn" class="control-btn">
+                        <span>⏸️</span> Pause
+                    </button>
+                    <button id="resetBtn" class="control-btn">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+                <div class="control-group">
+                    <label class="voice-toggle">
+                        <input type="checkbox" id="voiceToggle">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label">🔊 Voice Narration</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Side by Side Panels -->
+            <div class="panels-wrapper">
+                <!-- Left: Animation Panel -->
+                <div class="panel animation-panel">
+                    <div class="panel-header">
+                        <h3>Animation</h3>
+                    </div>
+                    <div id="visualizerDisplay" class="panel-content">
+                        <!-- Visualization renders here -->
+                    </div>
+                </div>
+
+                <!-- Right: Pseudocode Panel -->
+                <div class="panel pseudocode-panel">
+                    <div class="panel-header">
+                        <h3>Pseudocode</h3>
+                    </div>
+                    <div id="pseudocodeDisplay" class="panel-content pseudocode-content">
+                        <p class="placeholder">Your pseudocode will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-banner" style="display: none;"></div>
+    </main>
+
+    <script src="js/storage-manager.js"></script>
+    <script src="js/voice-narrator.js"></script>
+    <script src="js/advanced-renderer.js"></script>
+    <script src="js/animation-engine.js"></script>
+    <script src="js/nlp-handler.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

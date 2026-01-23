@@ -51,21 +51,23 @@ def convert_to_pseudocode():
                 "error": "No input text provided"
             }), 400
         
-        # Create prompt for AI
-        prompt = f"""Convert the following natural language description into structured pseudocode.
-Follow these rules:
-1. Use clear, readable pseudocode syntax
-2. Include START and END markers
-3. Use proper indentation
+        # Create prompt for AI - Optimized for clarity and efficiency
+        prompt = f"""Convert the following natural language description into OPTIMIZED, structured pseudocode.
+
+CRITICAL RULES:
+1. Generate the MOST EFFICIENT algorithm for the task
+2. Use clear, readable pseudocode syntax with proper indentation
+3. Include START and END markers
 4. DO NOT include any comments (no // or /* */ style comments)
-5. Break down logic into numbered steps
-6. Use standard constructs: IF-THEN-ELSE, FOR, WHILE, etc.
-7. Keep it concise and educational
+5. Number each step (1., 2., 3., etc.)
+6. Use standard constructs: IF-THEN-ELSE, FOR, WHILE, RETURN, etc.
+7. Keep it concise, optimized, and educational
+8. Focus on the ACTUAL algorithm being described, not generic templates
 
 Natural Language Input:
 {natural_language}
 
-Generate clean pseudocode with line numbers only - no explanatory comments."""
+Generate OPTIMIZED pseudocode with line numbers only - no comments, no explanations."""
 
         # Try to call Groq API
         try:

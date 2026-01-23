@@ -21,11 +21,23 @@ class AnimationEngine {
         this.currentVizStep = 0;
         this.reset();
 
-        if (visualization) {
+        // Only show visualization if we have valid visualization data
+        if (visualization && visualization.visualization_type && visualization.steps && visualization.steps.length > 0) {
             this.vizContainer.style.display = 'flex';
             // Renderer will handle initialization
         } else {
-            this.vizContainer.style.display = 'none';
+            // For generic/unknown algorithms, show a message in the viz panel
+            this.vizContainer.style.display = 'flex';
+            this.vizContainer.innerHTML = `
+                <div class="viz-description" style="text-align: center; padding: 40px 20px;">
+                    <h3 style="color: var(--color-light); margin-bottom: 15px;">📝 Pseudocode Execution</h3>
+                    <p style="color: rgba(243, 244, 244, 0.8); line-height: 1.6;">
+                        This algorithm will be executed step-by-step through the pseudocode on the right.
+                        <br><br>
+                        Watch the highlighted lines to follow the execution flow.
+                    </p>
+                </div>
+            `;
         }
     }
 

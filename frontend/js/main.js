@@ -53,10 +53,21 @@ class CodeSculptor {
         this.hideError();
         this.controls.style.display = 'none';
 
+        // Hide side-by-side container during loading
+        const sideBySideContainer = document.getElementById('sideBySideContainer');
+        if (sideBySideContainer) {
+            sideBySideContainer.style.display = 'none';
+        }
+
         try {
             const result = await this.nlpHandler.convertToPseudocode(text);
 
             if (result.success) {
+                // Show side-by-side container
+                if (sideBySideContainer) {
+                    sideBySideContainer.style.display = 'grid';
+                }
+
                 this.displayPseudocode(result.steps);
                 this.animationEngine.loadSteps(result.steps, result.visualization);
                 this.controls.style.display = 'flex';
@@ -124,11 +135,17 @@ class CodeSculptor {
     handleClear() {
         this.input.value = '';
         this.display.innerHTML = '<p class="placeholder">Your pseudocode will appear here...</p>';
+
+        const sideBySideContainer = document.getElementById('sideBySideContainer');
+        if (sideBySideContainer) {
+            sideBySideContainer.style.display = 'none';
+        }
+
         const viz = document.getElementById('visualizerDisplay');
         if (viz) {
             viz.innerHTML = '';
-            viz.style.display = 'none';
         }
+
         this.controls.style.display = 'none';
         this.hideError();
         this.animationEngine.reset();
@@ -137,7 +154,10 @@ class CodeSculptor {
 
     showLoading(show) {
         this.loading.style.display = show ? 'block' : 'none';
-        this.display.style.display = show ? 'none' : 'block';
+        const sideBySideContainer = document.getElementById('sideBySideContainer');
+        if (sideBySideContainer) {
+            sideBySideContainer.style.display = show ? 'none' : sideBySideContainer.style.display;
+        }
         this.convertBtn.disabled = show;
     }
 
@@ -176,5 +196,5 @@ class CodeSculptor {
 // Initialize app when DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
     window.app = new CodeSculptor();
-    console.log('🎨 CodeSculptor initialized successfully!');
+    console.log(' CodeSculptor initialized successfully!');
 });
