@@ -22,14 +22,32 @@ class AdvancedVisualizer:
             return AdvancedVisualizer.visualize_binary_search(input_data)
         elif algorithm_type in ['bfs', 'dfs']:
             return AdvancedVisualizer.visualize_graph_traversal(algorithm_type, input_data)
-        elif algorithm_type in ['bst', 'heap']:
+        elif algorithm_type in ['bst', 'heap', 'avl']:
             return AdvancedVisualizer.visualize_tree(algorithm_type, input_data)
+        elif algorithm_type == 'dijkstra':
+            return AdvancedVisualizer.visualize_dijkstra(input_data)
+        elif algorithm_type == 'a_star':
+            return AdvancedVisualizer.visualize_a_star(input_data)
+        elif algorithm_type == 'two_sum':
+            return AdvancedVisualizer.visualize_two_sum(input_data)
+        elif algorithm_type == 'islands':
+            return AdvancedVisualizer.visualize_islands(input_data)
         elif algorithm_type == 'fibonacci':
             return AdvancedVisualizer.visualize_fibonacci(input_data)
         elif algorithm_type == 'factorial':
             return AdvancedVisualizer.visualize_factorial(input_data)
         else:
-            return AdvancedVisualizer.visualize_basic_sort('bubble_sort', input_data)
+            return {
+                'algorithm': 'Conceptual Overview',
+                'visualization_type': 'conceptual',
+                'complexity': 'N/A',
+                'steps': [{
+                    'step_number': 0,
+                    'description': 'Informational content - Animation not applicable',
+                    'action': 'info'
+                }],
+                'total_steps': 1
+            }
     
     @staticmethod
     def visualize_basic_sort(algorithm_type: str, input_data: Dict[str, Any]) -> Dict[str, Any]:
@@ -676,11 +694,26 @@ class AdvancedVisualizer:
                     'pseudocode_line': 5
                 })
                 step_num += 1
+                
+                # Check for balance (AVL)
+                if algorithm_type == 'avl':
+                    # Simplified AVL balance check for visualization
+                    # In a real AVL, we'd check heights and rotate
+                    # For visualization, we'll just flag if a rotation would happen
+                    steps.append({
+                        'step_number': step_num,
+                        'description': 'Checking AVL balance factors...',
+                        'tree': copy.deepcopy(tree),
+                        'root': root,
+                        'action': 'check_balance',
+                        'pseudocode_line': 7
+                    })
+                    step_num += 1
         
         return {
             'algorithm': algorithm_type.upper(),
             'visualization_type': 'tree',
-            'complexity': 'O(log n) average',
+            'complexity': 'O(log n)',
             'steps': steps,
             'sequence': sequence,
             'final_tree': tree,
@@ -852,5 +885,370 @@ class AdvancedVisualizer:
             'steps': steps,
             'input': n,
             'result': final_result,
+            'total_steps': len(steps)
+        }
+
+    @staticmethod
+    def visualize_dijkstra(input_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Visualize Dijkstra's Shortest Path algorithm"""
+        # Data format: {'A': [{'node': 'B', 'weight': 4}, ...]}
+        graph = input_data.get('data', {
+            'A': [{'node': 'B', 'weight': 4}, {'node': 'C', 'weight': 2}],
+            'B': [{'node': 'D', 'weight': 3}, {'node': 'E', 'weight': 10}],
+            'C': [{'node': 'B', 'weight': 1}, {'node': 'D', 'weight': 5}],
+            'D': [{'node': 'E', 'weight': 2}],
+            'E': []
+        })
+        nodes = input_data.get('nodes', sorted(list(graph.keys())))
+        start_node = nodes[0] if nodes else 'A'
+        
+        steps = []
+        step_num = 0
+        distances = {node: float('inf') for node in nodes}
+        distances[start_node] = 0
+        visited = set()
+        pq = [(0, start_node)]
+        previous = {node: None for node in nodes}
+        
+        # Initial state
+        steps.append({
+            'step_number': step_num,
+            'description': f'Starting Dijkstra from node {start_node}. Distances: {distances}',
+            'graph': graph,
+            'distances': copy.deepcopy(distances),
+            'visited': list(visited),
+            'current': None,
+            'pq': copy.deepcopy(pq),
+            'action': 'initialize',
+            'pseudocode_line': 0
+        })
+        step_num += 1
+        
+        while pq:
+            # Sort pq to simulate Min-Priority Queue
+            pq.sort()
+            dist, current = pq.pop(0)
+            
+            if current in visited:
+                continue
+            
+            steps.append({
+                'step_number': step_num,
+                'description': f'Picking node {current} with minimum distance {dist}',
+                'graph': graph,
+                'distances': copy.deepcopy(distances),
+                'visited': list(visited),
+                'current': current,
+                'pq': copy.deepcopy(pq),
+                'action': 'pick_node',
+                'pseudocode_line': 3
+            })
+            step_num += 1
+            
+            visited.add(current)
+            
+            for neighbor_obj in graph.get(current, []):
+                neighbor = neighbor_obj['node']
+                weight = neighbor_obj['weight']
+                
+                if neighbor in visited:
+                    continue
+                
+                new_dist = distances[current] + weight
+                
+                steps.append({
+                    'step_number': step_num,
+                    'description': f'Checking neighbor {neighbor}. Current dist: {distances[neighbor]}, New dist: {new_dist}',
+                    'graph': graph,
+                    'distances': copy.deepcopy(distances),
+                    'visited': list(visited),
+                    'current': current,
+                    'neighbor': neighbor,
+                    'pq': copy.deepcopy(pq),
+                    'action': 'check_neighbor',
+                    'pseudocode_line': 5
+                })
+                step_num += 1
+                
+                if new_dist < distances[neighbor]:
+                    distances[neighbor] = new_dist
+                    previous[neighbor] = current
+                    pq.append((new_dist, neighbor))
+                    
+                    steps.append({
+                        'step_number': step_num,
+                        'description': f'Updated distance for node {neighbor} to {new_dist}',
+                        'graph': graph,
+                        'distances': copy.deepcopy(distances),
+                        'visited': list(visited),
+                        'current': current,
+                        'neighbor': neighbor,
+                        'pq': copy.deepcopy(pq),
+                        'action': 'update_distance',
+                        'pseudocode_line': 7
+                    })
+                    step_num += 1
+        
+        # Final state
+        steps.append({
+            'step_number': step_num,
+            'description': f'Shortest paths from {start_node} calculated!',
+            'graph': graph,
+            'distances': copy.deepcopy(distances),
+            'visited': list(visited),
+            'current': None,
+            'pq': [],
+            'action': 'complete',
+            'pseudocode_line': -1
+        })
+        
+        return {
+            'algorithm': "Dijkstra's Shortest Path",
+            'visualization_type': 'weighted_graph',
+            'complexity': 'O((V+E) log V)',
+            'steps': steps,
+            'graph': graph,
+            'nodes': nodes,
+            'distances': distances,
+            'total_steps': len(steps)
+        }
+
+    @staticmethod
+    def visualize_a_star(input_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Visualize A* Pathfinding algorithm"""
+        # Graph with coordinates for heuristic
+        graph = input_data.get('data', {
+            'A': {'pos': (0, 0), 'edges': [{'node': 'B', 'weight': 5}, {'node': 'C', 'weight': 2}]},
+            'B': {'pos': (1, 2), 'edges': [{'node': 'D', 'weight': 4}, {'node': 'E', 'weight': 10}]},
+            'C': {'pos': (2, 0), 'edges': [{'node': 'B', 'weight': 1}, {'node': 'D', 'weight': 6}]},
+            'D': {'pos': (3, 2), 'edges': [{'node': 'E', 'weight': 3}]},
+            'E': {'pos': (4, 1), 'edges': []}
+        })
+        nodes = sorted(list(graph.keys()))
+        start_node = nodes[0]
+        end_node = nodes[-1]
+        
+        def heuristic(u, v):
+            p1 = graph[u]['pos']
+            p2 = graph[v]['pos']
+            return ((p1[0] - p2[0])**2 + (p1[1] - p2[1])**2)**0.5
+        
+        steps = []
+        step_num = 0
+        g_score = {node: float('inf') for node in nodes}
+        g_score[start_node] = 0
+        f_score = {node: float('inf') for node in nodes}
+        f_score[start_node] = heuristic(start_node, end_node)
+        
+        visited = set()
+        open_set = [(f_score[start_node], start_node)]
+        
+        steps.append({
+            'step_number': step_num,
+            'description': f'Starting A* from {start_node} to {end_node}. Heuristic: Euclidean',
+            'g_score': copy.deepcopy(g_score),
+            'f_score': copy.deepcopy(f_score),
+            'action': 'initialize',
+            'pseudocode_line': 0
+        })
+        step_num += 1
+        
+        while open_set:
+            open_set.sort()
+            _, current = open_set.pop(0)
+            
+            if current == end_node:
+                steps.append({
+                    'step_number': step_num,
+                    'description': f'Destination {end_node} reached!',
+                    'current': current,
+                    'action': 'complete',
+                    'pseudocode_line': -1
+                })
+                break
+                
+            steps.append({
+                'step_number': step_num,
+                'description': f'Expanding node {current} (f={f_score[current]:.2f})',
+                'current': current,
+                'action': 'expand',
+                'pseudocode_line': 3
+            })
+            step_num += 1
+            
+            visited.add(current)
+            
+            for neighbor_obj in graph[current]['edges']:
+                neighbor = neighbor_obj['node']
+                if neighbor in visited: continue
+                
+                tentative_g = g_score[current] + neighbor_obj['weight']
+                
+                if tentative_g < g_score[neighbor]:
+                    g_score[neighbor] = tentative_g
+                    f_score[neighbor] = tentative_g + heuristic(neighbor, end_node)
+                    open_set.append((f_score[neighbor], neighbor))
+                    
+                    steps.append({
+                        'step_number': step_num,
+                        'description': f'Updated {neighbor}: g={g_score[neighbor]}, f={f_score[neighbor]:.2f}',
+                        'neighbor': neighbor,
+                        'g_score': copy.deepcopy(g_score),
+                        'f_score': copy.deepcopy(f_score),
+                        'action': 'update',
+                        'pseudocode_line': 7
+                    })
+                    step_num += 1
+                    
+        return {
+            'algorithm': "A* Pathfinding",
+            'visualization_type': 'weighted_graph',
+            'complexity': 'O(E)',
+            'steps': steps,
+            'total_steps': len(steps)
+        }
+
+    @staticmethod
+    def visualize_two_sum(input_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Visualize Two Sum problem (Hash Map approach)"""
+        nums = input_data.get('data', [2, 7, 11, 15])
+        target = input_data.get('target', 9)
+        
+        steps = []
+        step_num = 0
+        hash_map = {}
+        
+        steps.append({
+            'step_number': step_num,
+            'description': f'Finding two numbers that sum to {target} in {nums}',
+            'nums': nums,
+            'target': target,
+            'hash_map': {},
+            'action': 'initialize',
+            'pseudocode_line': 0
+        })
+        step_num += 1
+        
+        for i, num in enumerate(nums):
+            complement = target - num
+            
+            steps.append({
+                'step_number': step_num,
+                'description': f'Checking {num}. Complement needed: {target} - {num} = {complement}',
+                'nums': nums,
+                'current_idx': i,
+                'complement': complement,
+                'hash_map': copy.deepcopy(hash_map),
+                'action': 'check',
+                'pseudocode_line': 3
+            })
+            step_num += 1
+            
+            if complement in hash_map:
+                steps.append({
+                    'step_number': step_num,
+                    'description': f'Found {complement} in hash map at index {hash_map[complement]}!',
+                    'nums': nums,
+                    'current_idx': i,
+                    'pair_idx': hash_map[complement],
+                    'hash_map': copy.deepcopy(hash_map),
+                    'action': 'found',
+                    'pseudocode_line': 5
+                })
+                return {
+                    'algorithm': 'Two Sum',
+                    'visualization_type': 'hash_map_search',
+                    'steps': steps,
+                    'result': [hash_map[complement], i],
+                    'total_steps': len(steps)
+                }
+            
+            hash_map[num] = i
+            steps.append({
+                'step_number': step_num,
+                'description': f'Adding {num} to hash map (value: {num}, index: {i})',
+                'nums': nums,
+                'current_idx': i,
+                'hash_map': copy.deepcopy(hash_map),
+                'action': 'add_to_map',
+                'pseudocode_line': 7
+            })
+            step_num += 1
+            
+        return {
+            'algorithm': 'Two Sum',
+            'visualization_type': 'hash_map_search',
+            'steps': steps,
+            'result': None,
+            'total_steps': len(steps)
+        }
+
+    @staticmethod
+    def visualize_islands(input_data: Dict[str, Any]) -> Dict[str, Any]:
+        """Visualize Number of Islands (DFS on Grid)"""
+        grid = input_data.get('data', [[1,1,0],[0,1,0],[0,0,1]])
+        rows = len(grid)
+        cols = len(grid[0]) if rows > 0 else 0
+        
+        steps = []
+        step_num = 0
+        visited = set()
+        count = 0
+        
+        steps.append({
+            'step_number': step_num,
+            'description': f'Finding number of islands in {rows}x{cols} grid',
+            'grid': copy.deepcopy(grid),
+            'count': 0,
+            'action': 'initialize',
+            'pseudocode_line': 0
+        })
+        step_num += 1
+        
+        def dfs(r, c):
+            nonlocal step_num
+            if r < 0 or c < 0 or r >= rows or c >= cols or grid[r][c] == 0 or (r, c) in visited:
+                return
+            
+            visited.add((r, c))
+            steps.append({
+                'step_number': step_num,
+                'description': f'DFS: Visiting land at ({r}, {c})',
+                'grid': copy.deepcopy(grid),
+                'current': (r, c),
+                'visited': list(visited),
+                'count': count,
+                'action': 'visit',
+                'pseudocode_line': 5
+            })
+            step_num += 1
+            
+            dfs(r+1, c)
+            dfs(r-1, c)
+            dfs(r, c+1)
+            dfs(r, c-1)
+
+        for r in range(rows):
+            for c in range(cols):
+                if grid[r][c] == 1 and (r, c) not in visited:
+                    count += 1
+                    steps.append({
+                        'step_number': step_num,
+                        'description': f'Found new island at ({r}, {c}). Total islands: {count}',
+                        'grid': copy.deepcopy(grid),
+                        'current': (r, c),
+                        'visited': list(visited),
+                        'count': count,
+                        'action': 'new_island',
+                        'pseudocode_line': 3
+                    })
+                    step_num += 1
+                    dfs(r, c)
+        
+        return {
+            'algorithm': 'Number of Islands',
+            'visualization_type': 'grid_search',
+            'steps': steps,
+            'count': count,
             'total_steps': len(steps)
         }

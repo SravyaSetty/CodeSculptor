@@ -34,11 +34,16 @@
                 <p class="card-subtitle">Enter your algorithm in plain English</p>
             </div>
             <div class="card-body">
+                <!-- Configuration Panel -->
+                <div class="config-item" style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" id="accuracyToggle" style="width: 16px; height: 16px;" checked>
+                    <label for="accuracyToggle"><strong>High Accuracy (Gemini AI)</strong></label>
+                </div>
                 <textarea id="naturalLanguageInput" class="algorithm-input"
                     placeholder="Example: Bubble sort the array [64, 34, 25, 12, 22, 11, 90]" rows="4"></textarea>
                 <div class="action-buttons">
                     <button id="convertBtn" class="btn btn-primary btn-large">
-                        <!-- <span class="btn-icon"></span> -->
+                        <span class="btn-icon">✨</span>
                         Generate Visualization
                     </button>
                     <button id="clearBtn" class="btn btn-secondary btn-large">
@@ -91,13 +96,22 @@
                     </div>
                 </div>
 
-                <!-- Right: Pseudocode Panel -->
-                <div class="panel pseudocode-panel">
-                    <div class="panel-header">
-                        <h3>Pseudocode</h3>
+                <!-- Right: Content Panel -->
+                <div class="panel right-panel">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="pseudocode">Pseudocode</button>
+                        <button class="tab-btn" data-tab="explanation">AI Explanation</button>
                     </div>
-                    <div id="pseudocodeDisplay" class="panel-content pseudocode-content">
-                        <p class="placeholder">Your pseudocode will appear here...</p>
+                    <div id="pseudocodeTab" class="tab-content active">
+                        <div id="pseudocodeDisplay" class="panel-content pseudocode-content">
+                            <p class="placeholder">Your pseudocode will appear here...</p>
+                        </div>
+                    </div>
+                    <div id="explanationTab" class="tab-content" style="display: none;">
+                        <div id="explanationDisplay" class="panel-content explanation-content"
+                            style="padding: 15px; line-height: 1.6; color: #333; overflow-y: auto; max-height: 400px;">
+                            <p class="placeholder">Algorithm explanation will appear here...</p>
+                        </div>
                     </div>
                 </div>
             </div>
