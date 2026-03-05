@@ -22,10 +22,18 @@ class InputParser:
             return InputParser.parse_array(text)
         elif algorithm_type in ['binary_search', 'linear_search']:
             return InputParser.parse_search_input(text)
-        elif algorithm_type in ['bfs', 'dfs', 'dijkstra', 'bellman_ford']:
+        elif algorithm_type in ['bfs', 'dfs']:
             return InputParser.parse_graph(text)
+        elif algorithm_type in ['dijkstra', 'a_star', 'bellman_ford']:
+            return InputParser.parse_weighted_graph(text)
         elif algorithm_type in ['bst', 'avl', 'heap']:
             return InputParser.parse_tree_input(text)
+        elif algorithm_type == 'two_sum':
+            return InputParser.parse_two_sum(text)
+        elif algorithm_type == 'max_profit':
+            return InputParser.parse_array(text)
+        elif algorithm_type == 'islands':
+            return InputParser.parse_matrix(text)
         elif algorithm_type == 'fibonacci':
             return InputParser.parse_number_input(text, 'fibonacci')
         elif algorithm_type == 'factorial':
@@ -55,9 +63,19 @@ class InputParser:
         # Try comma-separated numbers
         numbers = re.findall(r'-?\d+', text)
         if numbers:
-            array = [int(n) for n in numbers[:15]]  # Limit to 15 elements for visualization
-            return {'type': 'array', 'data': array, 'size': len(array)}
+            array = [int(n) for n in numbers[:15]]
+            return {'type': 'array', 'data': array, 'size': len(array), 'valid': True}
         
+        # Check if text is completely non-numeric and not empty
+        if text.strip() and not any(char.isdigit() for char in text):
+             return {
+                'type': 'array',
+                'data': [],
+                'size': 0,
+                'valid': False,
+                'error': "Invalid Input: No numeric data found. Please provide numbers to sort or search."
+            }
+
         # Default array if no input found
         return {
             'type': 'array',
@@ -255,10 +273,43 @@ class InputParser:
         }
     
     @staticmethod
+    def parse_two_sum(text: str) -> Dict[str, Any]:
+        """Parse two sum input: array and target"""
+        array_data = InputParser.parse_array(text)
+        target_match = re.search(r'sum\s*(?:to|=)?\s*(-?\d+)', text, re.IGNORECASE)
+        target = int(target_match.group(1)) if target_match else 9
+        return {
+            'type': 'array_target',
+            'data': array_data['data'],
+            'target': target
+        }
+
+    @staticmethod
+    def parse_matrix(text: str) -> Dict[str, Any]:
+        """Parse 2D grid/matrix input for problems like Islands"""
+        # Look for [[1,1,0],[0,1,0]]
+        matrix_match = re.search(r'\[\s*\[(.*?)\]\s*\]', text, re.DOTALL)
+        if matrix_match:
+            try:
+                # Basic attempt to parse nested lists
+                rows = re.findall(r'\[(.*?)\]', matrix_match.group(1))
+                grid = [[int(x.strip()) for x in row.split(',')] for row in rows]
+                return {'type': 'matrix', 'data': grid}
+            except:
+                pass
+        
+        # Default 3x3 grid
+        return {
+            'type': 'matrix',
+            'data': [[1,1,0], [0,1,0], [0,0,0]],
+            'is_default': True
+        }
+
+    @staticmethod
     def validate_array(arr: List[int], max_size: int = 15) -> Tuple[bool, str]:
         """Validate array input"""
         if not arr:
-            return False, "Array is empty"
+            return False, "Input is empty or contains no valid numbers."
         if len(arr) > max_size:
-            return False, f"Array too large (max {max_size} elements)"
+            return False, f"Input is too large (max {max_size} elements for visualization)."
         return True, "Valid"

@@ -23,6 +23,13 @@ class CodeSculptor {
         this.loading = document.getElementById('loadingSpinner');
         this.errorMsg = document.getElementById('errorMessage');
         this.controls = document.getElementById('animationControls');
+
+        // New Controls
+        this.accuracyToggle = document.getElementById('accuracyToggle');
+        this.explanationDisplay = document.getElementById('explanationDisplay');
+        this.tabBtns = document.querySelectorAll('.tab-btn');
+        this.pseudocodeTab = document.getElementById('pseudocodeTab');
+        this.explanationTab = document.getElementById('explanationTab');
     }
 
     attachEventListeners() {
@@ -38,6 +45,14 @@ class CodeSculptor {
             if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
                 this.handleConvert();
             }
+        });
+
+        // Tab Switching Logic
+        this.tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.getAttribute('data-tab');
+                this.switchTab(tabName);
+            });
         });
     }
 
@@ -60,7 +75,16 @@ class CodeSculptor {
         }
 
         try {
-            const result = await this.nlpHandler.convertToPseudocode(text);
+            const domain = this.domainSelect ? this.domainSelect.value : 'general';
+            const highAccuracy = this.accuracyToggle ? this.accuracyToggle.checked : false;
+
+            if (highAccuracy) {
+                this.loading.querySelector('p').textContent = "Generating with Gemini AI (High Accuracy)...";
+            } else {
+                this.loading.querySelector('p').textContent = "Generating visualization...";
+            }
+
+            const result = await this.nlpHandler.convertToPseudocode(text, highAccuracy);
 
             if (result.success) {
                 // Show side-by-side container
@@ -69,8 +93,12 @@ class CodeSculptor {
                 }
 
                 this.displayPseudocode(result.steps);
+                this.displayExplanation(result.explanation);
                 this.animationEngine.loadSteps(result.steps, result.visualization);
                 this.controls.style.display = 'flex';
+
+                // Switch to pseudocode tab by default
+                this.switchTab('pseudocode');
 
                 // Save to storage
                 this.storageManager.saveSession({
@@ -135,6 +163,7 @@ class CodeSculptor {
     handleClear() {
         this.input.value = '';
         this.display.innerHTML = '<p class="placeholder">Your pseudocode will appear here...</p>';
+        this.explanationDisplay.innerHTML = '<p class="placeholder">Algorithm explanation will appear here...</p>';
 
         const sideBySideContainer = document.getElementById('sideBySideContainer');
         if (sideBySideContainer) {
@@ -150,6 +179,41 @@ class CodeSculptor {
         this.hideError();
         this.animationEngine.reset();
         this.voiceNarrator.stop();
+        this.switchTab('pseudocode');
+    }
+
+    displayExplanation(explanation) {
+        if (!explanation) {
+            this.explanationDisplay.innerHTML = '<p>No explanation provided.</p>';
+            return;
+        }
+
+        // Convert simple line breaks to <br> or wrap in <p>
+        // Also handle bolding if provided in markdown style
+        const formatted = explanation
+            .replace(/\n\n/g, '</p><p>')
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+
+        this.explanationDisplay.innerHTML = `<div class="explanation-text"><p>${formatted}</p></div>`;
+    }
+
+    switchTab(tabName) {
+        this.tabBtns.forEach(btn => {
+            if (btn.getAttribute('data-tab') === tabName) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        if (tabName === 'pseudocode') {
+            this.pseudocodeTab.style.display = 'block';
+            this.explanationTab.style.display = 'none';
+        } else {
+            this.pseudocodeTab.style.display = 'none';
+            this.explanationTab.style.display = 'block';
+        }
     }
 
     showLoading(show) {
